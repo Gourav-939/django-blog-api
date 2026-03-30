@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Create Post</title>
+  </head>
+
+  <body>
+    <h1>Create New Post</h1>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <label>Title</label>
+      <br />
+      <input type="text" name="title" required />
+      <br /><br />
+
+      <label>Content</label>
+      <br />
+      <textarea name="content" rows="6" cols="50" required></textarea>
+      <br /><br />
+
+      <label>Category</label>
+      <br />
+      <select name="category">
+        {% for category in categories %}
+          <option value="{{ category.id }}">{{ category.name }}</option>
+        {% endfor %}
+      </select>
+
+      <br /><br />
+
+      <button type="submit">Create Post</button>
+    </form>
+
+    <br />
+
+    <a href="/">Back to Home</a>
+  </body>
+</html>

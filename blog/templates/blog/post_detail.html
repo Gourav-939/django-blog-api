@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{{ post.title }}</title>
+  </head>
+  <body>
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content }}</p>
+
+    <p>
+      <b>Category:</b> {{ post.category }}
+    </p>
+    <p>
+      <b>Created:</b> {{ post.created_at }}
+    </p>
+
+    {% if user == post.author %}
+      <a href="/edit/{{ post.id }}/">Edit</a>
+      <br />
+      <a href="/delete/{{ post.id }}/">Delete</a>
+    {% endif %}
+
+    <p>Current User: {{ user }}</p>
+    <p>Post Author: {{ post.author }}</p>
+
+    <hr />
+    <h2>Comments</h2>
+    {% for comment in comments %}
+      <p>
+        <b>{{ comment.user.username }}</b>
+      </p>
+      <p>{{ comment.content }}</p>
+      <hr />
+    {% empty %}
+      <p>No commetns yet.</p>
+    {% endfor %}
+
+    <h3>Add Comment</h3>
+    {% if user.is_authenticated %}
+      <form method="POST">
+        {% csrf_token %}
+
+        <textarea name="content"></textarea>
+        <br /><br />
+        <button type="submit">Submit Comment</button>
+      </form>
+    {% else %}
+      <p>You must login to comment.</p>
+    {% endif %}
+
+    <a href="/">Back to Home</a>
+  </body>
+</html>

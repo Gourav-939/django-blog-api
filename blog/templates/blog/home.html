@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Blog</title>
+  </head>
+  <body>
+    {% if user.is_authenticated %}
+      <p>Welcome {{ user.username }}</p>
+      <a href="/create/">Create Post</a><br />
+      <a href="/logout/">Logout</a><br />
+    {% else %}
+      <a href="/login/">Login</a>
+      <a href="/signup/">Signup</a>
+    {% endif %}
+
+    <h1>Welcome to My Blog</h1>
+
+    {% for post in posts %}
+      <h2><a href="/post/{{ post.id }}/">{{ post.title }}</a></h2>
+
+      <p>{{ post.content }}</p>
+
+      <hr />
+    {% endfor %}
+  </body>
+</html>
